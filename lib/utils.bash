@@ -78,7 +78,9 @@ install_version() {
 		cp "$ASDF_DOWNLOAD_PATH/bd" "$install_path/bd"
 		chmod +x "$install_path/bd"
 
-		test -x "$install_path/bd" || fail "Expected $install_path/bd to be executable."
+		local tool_cmd
+		tool_cmd="$(echo "$TOOL_TEST" | cut -d' ' -f1)"
+		test -x "$install_path/$tool_cmd" || fail "Expected $install_path/$tool_cmd to be executable."
 
 		echo "$TOOL_NAME $version installation was successful!"
 	) || (
